@@ -1,0 +1,21 @@
+import { Router } from 'express';
+import auth from './auth.routes.js';
+import services from './service.routes.js';
+import providers from './provider.routes.js';
+import bookings from './booking.routes.js';
+import payments from './payment.routes.js';
+import reviews from './review.routes.js';
+import complaints from './complaint.routes.js';
+import admin from './admin.routes.js';
+
+const r = Router();
+r.get('/health', (req, res) => res.json({ success: true, name: 'Sahulat API', time: new Date().toISOString() }));
+r.use('/auth', auth);
+r.use('/services', services);
+r.use('/providers', providers);
+r.use('/bookings', bookings);
+r.use('/payments', payments);
+r.use('/reviews', reviews);
+r.use('/complaints', complaints);
+r.use('/admin', admin);
+export default r;
